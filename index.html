@@ -3,14 +3,14 @@
 <meta name="robots" content="noindex"><meta property="og:title" content="الروابي: المجسم التفاعلي"><title>الروابي: المجسم التفاعلي</title>
 <meta name="claude:search" content="Interactive 3D model of a residential district in Madinah: real building masses, day and night, isometric and height views, a street walk, and floors that open like an architect's model. People pick a building to see its plans, elevations, renders and areas. Arabic interface, dark green and gold.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="./app.css">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./app.css?v=12">
 <script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/jsm/"}}</script></head>
 <body class="intro">
 <canvas id="gl" aria-label="مجسم ثلاثي الأبعاد لمخطط الروابي" tabindex="0"></canvas>
 <div id="tags" aria-hidden="true"></div>
 <header>
  <div class="lead"><button class="brand" id="home"><b>الروابي</b><span>المدينة المنورة</span></button><i class="sep"></i><img class="lg su" src="./img/sumou.png" alt="سمو للاستثمار"><img class="lg pm" src="./img/pma.png" alt="Poly Manners Architecture"></div>
- <nav id="nav" aria-label="الأقسام"><button data-v="model" class="on">المخطط</button><button data-v="types">النماذج</button><button data-v="walk">الشارع</button><button data-v="dev">التطوير</button><button data-v="data">الأرقام</button><button data-v="site">الموقع</button></nav>
+ <nav id="nav" aria-label="الأقسام"><button data-v="model" class="on">المخطط</button><button data-v="types">النماذج</button><button data-v="prop">المقترحات</button><button data-v="walk">الشارع</button><button data-v="dev">التطوير</button><button data-v="data">الأرقام</button><button data-v="site">الموقع</button></nav>
  <div class="acts"><button id="tour">جولة</button><button id="full" title="ملء الشاشة">تكبير</button></div>
 </header>
 <section id="hero"><h1>الروابي</h1><p>حي سكني من 114 مبنى جنوب المسجد النبوي. اضغط أي مبنى لترى ارتفاعه ومخططاته، وافتح أدواره وادخلها.</p>
@@ -33,5 +33,5 @@
 <div id="pad" aria-label="التحكم بالحركة"><button id="zi" aria-label="تقريب">+</button><button id="zo" aria-label="تبعيد">−</button><button id="tl" aria-label="لف لليسار">↺</button><button id="trr" aria-label="لف لليمين">↻</button><button id="rst">الأصل</button></div>
 <div id="hint" role="status"></div><div id="fade"></div>
 <div id="load"><div class="lgs"><img src="./img/sumou.png" alt="سمو للاستثمار"><img src="./img/pma.png" alt="Poly Manners Architecture"></div><b>الروابي</b><div class="bar"><i></i></div><span id="loadT">نجهز المجسم</span></div>
-<script type="module" src="./app.js"></script>
+<script type="module" src="./app.js?v=12"></script>
 </body></html>
