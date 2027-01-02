@@ -343,7 +343,7 @@ function quality(now,raw){const mvd=lp0.distanceToSquared(cam.position)>1e-7*Mat
  if(raw<900)ema+=(Math.min(raw,160)-ema)*.08;if(now-qAt>700&&fr>40){if(ema>24&&ql<4){if(now-qUp<9000)qlk=1;ql++;qAt=now;ema=16}else if(ema<17.4&&ql>1&&!qlk&&now-qAt>6000){ql--;qAt=now;qUp=now}}
  const q=QL[moving?ql:Math.max(0,ql-2)],k=q.join();if(k!=curQ){curQ=k;const p=Math.max(.6,DPR*q[0]);if(Math.abs(p-R.getPixelRatio())>.01){R.setPixelRatio(p);size()}aoOn=!mob&&!!q[1]&&!q0ao}}
 const q0ao=q.has('noao');
-function frame(now){if(inV)return;const raw=now-last,dt=Math.min(.05,raw/1000);last=now;fr++;quality(now,raw);tick(now,dt);requestAnimationFrame(frame)}
+function frame(now){if(inV)return;if(document.querySelector('#film').open){last=now;setTimeout(()=>requestAnimationFrame(frame),250);return}const raw=now-last,dt=Math.min(.05,raw/1000);last=now;fr++;quality(now,raw);tick(now,dt);requestAnimationFrame(frame)}
 function tick(now,dt){uT.value+=dt;skyU.t.value+=dt;if(life.visible){if(!still)drive(dt);const cp=cam===pc?pc.position:oct.target;if(!still||fr%12==0)cars.update(cp);trees.update(cp);solidR.opacity=w.on?.8:.62;crowd.tick(still?0:dt,cp)}
  if(fly){const t=Math.min(1,(now-fly.s)/fly.ms),k=ease(t);pc.position.lerpVectors(fly.p0,fly.p,k);oct.target.lerpVectors(fly.t0,fly.t,k);pc.lookAt(oct.target);if(fly.hop){pc.position.y+=Math.sin(Math.PI*k)*fly.hop}pc.lookAt(oct.target);if(t>=1){const c=fly.cb;fly=null;c?.()}}
  else if(w.on)walkTick(dt);else{if(auto&&B.classList.contains('intro')&&!still){oct.autoRotate=true;oct.autoRotateSpeed=.28}else oct.autoRotate=false;zoomTick(dt);keysTick(dt);oct.update()}
@@ -356,3 +356,8 @@ addEventListener('resize',size);size();pc.position.set(...HERO[0]);oct.target.se
 I.onReady(()=>{dirty=4});await step(94,'لحظات');setTimeout(()=>{if(!q.has('shot'))I.preload()},4000);
 self.APP={I,S,cars,crowd,comp,zoomBy,turn,walkTo,quality,get q(){return{ql,ema,moving,dpr:R.getPixelRatio()}},st,go,select,openFloor,enterRoom,setMode,setHour,nav,leaveIntro,BL,tick,CAM,pc,oct,R,show,walkStreet,leaveRoom,closeFloor,setShot(p,t){fly=null;auto=false;pc.position.set(...p);oct.target.set(...t);oct.update()},end(){if(fly){fly.s=-1e9}},w};
 $('#load').classList.add('done');if(!q.has('shot'))requestAnimationFrame(frame);
+
+{const d=document.querySelector('#film'),v=document.querySelector('#fmV');const open=()=>{if(d.open)return;d.showModal();v.play().catch(()=>{})};
+document.querySelector('#heroFilm').onclick=open;document.querySelector('#navFilm').onclick=open;document.querySelector('#fmX').onclick=()=>d.close();
+d.addEventListener('close',()=>v.pause());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('keydown',e=>e.stopPropagation());
+if(location.hash==='#film')addEventListener('load',()=>{if(!d.open)d.showModal()})}
